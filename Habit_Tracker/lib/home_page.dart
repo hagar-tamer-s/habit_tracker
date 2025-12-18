@@ -1,7 +1,7 @@
 import 'package:curved_navigation_bar/curved_navigation_bar.dart';
 import 'package:flutter/material.dart';
 import 'package:habit_tracker/calendar.dart';
-import 'package:habit_tracker/habits_page.dart';
+import 'package:habit_tracker/today_page.dart';
 import 'package:habit_tracker/moods_page.dart';
 import 'add_page.dart';
 
@@ -15,6 +15,7 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
+
   void _navigateBottomBar(int index){
     setState((){
       _selectedIndex = index;
@@ -22,13 +23,12 @@ class _HomePageState extends State<HomePage> {
   }
 
   final List _pages = [
+    const TodayPage(),
     const Calendar(),
-    const HabitsPage(),
     const AddPage(),
     const MoodPage()
   ];
-
-  @override
+    @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.deepPurpleAccent.shade100,
@@ -36,19 +36,6 @@ class _HomePageState extends State<HomePage> {
 
       //App Bar
       appBar: AppBar(
-        title: Container(
-          padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 14),
-          decoration: BoxDecoration(
-              color: Colors.deepPurple.shade400,            // background color of the bubble
-              borderRadius: BorderRadius.circular(30)
-          ),
-          child: Text('Today', style: TextStyle(
-            fontWeight: FontWeight.bold,
-            color: Colors.blueGrey.shade100,
-          ),),
-        ),
-        centerTitle: true,
-
         backgroundColor: Colors.deepPurpleAccent.shade100,
         elevation: 0,
         leading: Builder(
@@ -74,7 +61,7 @@ class _HomePageState extends State<HomePage> {
             DrawerHeader(
               child: Builder(
                   builder: (context) {
-                    return Image.asset('assets/images/note.jpg');
+                    return Image.asset('assets/images/note.png');
                   }
               ),
             ),
@@ -97,7 +84,7 @@ class _HomePageState extends State<HomePage> {
       ),
       bottomNavigationBar: CurvedNavigationBar(
         onTap: _navigateBottomBar,
-        color: Colors.deepPurple.shade400,
+        color: Colors.deepPurple.shade300,
         backgroundColor: Colors.deepPurpleAccent.shade100,
         animationDuration: Duration(milliseconds: 400),
         items: [
